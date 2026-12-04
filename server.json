@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Maytrella007/protonlite-mcp",
+  "description": "Proton Mail, Calendar, Contacts and Drive for MCP clients. Free plan, no Bridge.",
+  "repository": {
+    "url": "https://github.com/Maytrella007/protonlite-mcp",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "protonlite-mcp",
+      "version": "0.2.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PROTONLITE_SESSION",
+          "description": "Path to the session file saved by `protonlite login`. The server reuses it and never takes a password.",
+          "isRequired": true,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

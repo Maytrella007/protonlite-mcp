@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protonlite-mcp"
+version = "0.2.0"
+description = "MCP server for Proton Mail, Calendar, Contacts and Drive -- no Bridge, no paid plan"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "William Wilamo" }]
+keywords = [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "proton",
+    "protonmail",
+    "proton-mail",
+    "proton-drive",
+    "proton-calendar",
+    "email",
+    "claude",
+    "cursor",
+    "agent",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Email",
+    "Topic :: Security :: Cryptography",
+]
+# protonlite 0.2.0 is the first release that does NOT bundle a copy of
+# protonlite_mcp. An older library would install its own copy of this package's
+# modules into the same directory, so the floor is 0.2.
+dependencies = [
+    "protonlite>=0.2,<1",
+    "mcp>=1.2,<2",
+]
+
+[project.urls]
+Homepage = "https://github.com/Maytrella007/protonlite-mcp"
+Issues = "https://github.com/Maytrella007/protonlite-mcp/issues"
+Library = "https://github.com/Maytrella007/protonlite"
+
+[project.scripts]
+protonlite-mcp = "protonlite_mcp.cli:main"
+
+[tool.setuptools]
+packages = ["protonlite_mcp"]

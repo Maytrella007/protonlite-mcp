@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        # The library comes from its main branch until protonlite 0.2.0 reaches
+        # PyPI: 0.1.3, the newest release, still bundles its own copy of
+        # protonlite_mcp, and a run against that copy would not be testing this
+        # repo. Replace these three lines with a plain `pip install -e .` once
+        # 0.2.0 is published.
+        run: |
+          python -m pip install --upgrade pip
+          pip install "protonlite @ git+https://github.com/Maytrella007/protonlite@main"
+          pip install -e . --no-deps
+          pip install "mcp>=1.2,<2" pytest
+      - name: Check the package under test is this repo
+        # An installed copy of protonlite_mcp from anywhere else would shadow
+        # the working tree and make the whole run meaningless.
+        run: |
+          python - <<'PY'
+          import pathlib, protonlite_mcp
+          here = pathlib.Path.cwd().resolve()
+          got = pathlib.Path(protonlite_mcp.__file__).resolve()
+          assert here in got.parents, f"testing {got}, not this repo"
+          print("under test:", got)
+          PY
+      - name: Test
+        # Includes an end-to-end check in which a real MCP client spawns the
+        # installed `protonlite-mcp` command and lists its tools over stdio.
+        run: python -m pytest -q
