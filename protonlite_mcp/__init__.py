@@ -7,6 +7,6 @@ dependency. Sign in once with ``protonlite login``, then point the client at
 ``protonlite-mcp``.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 __all__ = ["__version__"]

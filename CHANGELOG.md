@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-06
+
+### Requires
+- `protonlite>=0.3`, which fixes the calendar faults that reached this server through the
+  library. `calendar` asks the library for one window per calendar and places no bound on
+  the `days` it is given, and `tools.py` reads each calendar inside `except Exception:
+  continue`, so a calendar whose read fails is dropped from the answer rather than
+  reported. Against the 0.2.0 library, which asked Proton for a named event type without
+  splitting a window wider than the 93 days Proton accepts, any `days` above 93 made that
+  read fail for every calendar, and the answer became "No events in the next 365 day(s)"
+  on a full calendar. The server is unchanged; the floor is what carries the fix.
+
 ## [0.2.0] - 2026-12-04
 
 First release as its own package. The server was the `[mcp]` extra of

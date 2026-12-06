@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "protonlite-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "MCP server for Proton Mail, Calendar, Contacts and Drive -- no Bridge, no paid plan"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -31,11 +31,12 @@ classifiers = [
     "Topic :: Communications :: Email",
     "Topic :: Security :: Cryptography",
 ]
-# protonlite 0.2.0 is the first release that does NOT bundle a copy of
-# protonlite_mcp. An older library would install its own copy of this package's
-# modules into the same directory, so the floor is 0.2.
+# The floor is 0.3 because that release splits a calendar window wider than the
+# 93 days Proton accepts, which this server reads through. It can never go below
+# 0.2 either: an older library bundles its own copy of protonlite_mcp and would
+# install those modules over this package's.
 dependencies = [
-    "protonlite>=0.2,<1",
+    "protonlite>=0.3,<1",
     "mcp>=1.2,<2",
 ]
 
